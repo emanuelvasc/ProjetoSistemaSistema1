@@ -1,8 +1,8 @@
-import axios from 'axios';
+import axios from "axios";
 
 // Criamos uma instância do axios apontando para o JSON Server
 export const api = axios.create({
-  baseURL: 'http://localhost:3000' 
+  baseURL: "http://localhost:3000",
 });
 
 // import axios from 'axios';

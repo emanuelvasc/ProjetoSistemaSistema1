@@ -34,8 +34,19 @@
       "id": "b431",
       "nome": "xxxxxxxxxx",
       "cidade": "xxxxxxxxxxxxx"
+    },
+    {
+      "id": "665a",
+      "nome": "EMANUEL VASCONCELOS MARTINS",
+      "cidade": "Muriae"
+    },
+    {
+      "id": "ca54",
+      "nome": "Diegao",
+      "cidade": "Muriae"
     }
   ],
+
   "produtos": [
     {
       "id": "1",
@@ -50,6 +61,15 @@
       "estoque": 15
     }
   ],
+
+  "fornecedores": [
+    {
+      "id": "1",
+      "nome": "Agro Forte Ltda",
+      "regiao": "Zona da Mata"
+    }
+  ],
+
   "vendas": [
     {
       "id": "1",
@@ -58,5 +78,7 @@
       "quantidade": 10,
       "valorTotal": 1500
     }
-  ]
+  ],
+
+  "$schema": "./node_modules/json-server/schema.json"
 }
