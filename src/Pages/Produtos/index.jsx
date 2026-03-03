@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "../../Services/api";
+import axios from "axios";
 
 export function Produtos() {
   const [produtos, setProdutos] = useState([]);
@@ -7,25 +7,26 @@ export function Produtos() {
   const [erro, setErro] = useState(false);
 
   useEffect(() => {
-    api
-      .get("/produtos")
-      .then((res) => {
-        setProdutos(res.data);
-      })
-      .catch((err) => {
-        console.error("Erro ao buscar produtos:", err);
+    async function carregarProdutos() {
+      try {
+        const response = await axios.get("http://localhost:3000/produtos");
+
+        console.log("Dados recebidos:", response.data);
+        setProdutos(response.data);
+      } catch (error) {
+        console.error("Erro real:", error);
         setErro(true);
-      })
-      .finally(() => {
+      } finally {
         setLoading(false);
-      });
+      }
+    }
+
+    carregarProdutos();
   }, []);
 
   if (loading) {
     return (
-      <div className="p-8 text-gray-500 italic">
-        Carregando estoque do Fabricio...
-      </div>
+      <div className="p-8 text-gray-500 italic">Carregando estoque...</div>
     );
   }
 
@@ -46,31 +47,37 @@ export function Produtos() {
   }
 
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-6 text-green-800">
+    <div className="min-h-screen bg-gray-100 p-10">
+      <h1 className="text-3xl font-bold mb-10 text-green-800">
         Estoque de Produtos - AGROVIDA
       </h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="flex flex-wrap gap-8">
         {produtos.map((produto) => (
           <div
             key={produto.id}
-            className="p-4 border rounded-lg shadow-md bg-white border-l-8 border-l-green-600"
+            className="w-80 bg-white rounded-2xl shadow-lg p-6 relative"
           >
-            <h3 className="font-bold text-lg text-gray-700">{produto.nome}</h3>
+            <div className="absolute left-0 top-0 h-full w-2 bg-green-700 rounded-l-2xl"></div>
 
-            <p className="text-gray-500">
-              Preço: R$ {produto.preco?.toFixed(2)}
+            <h3 className="text-lg font-semibold text-gray-800 mb-2">
+              {produto.nome}
+            </h3>
+
+            <p className="text-gray-500 mb-6">
+              Preço: R$ {Number(produto.preco).toFixed(2)}
             </p>
 
-            <div className="mt-4 flex justify-between items-center">
-              <span className="text-sm font-medium text-gray-400 uppercase">
+            <div className="flex justify-between items-center">
+              <span className="text-xs tracking-widest text-gray-400 uppercase">
                 Disponível
               </span>
 
               <span
-                className={`text-xl font-black ${
-                  produto.estoque < 10 ? "text-red-600" : "text-green-700"
+                className={`text-lg font-bold ${
+                  Number(produto.estoque) < 10
+                    ? "text-red-600"
+                    : "text-green-700"
                 }`}
               >
                 {produto.estoque} un
